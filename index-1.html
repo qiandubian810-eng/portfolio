@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ずっと通えるいつもの場所 - ドッグサロン りぼん</title>
+
+<style>
+/* Reset / Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+img { max-width: 100%; height: auto; display: block; }
+body { font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; line-height:1.7; background:#ffe4e9; color:#333; }
+
+:root{
+  --ink:#333; --ink-muted:#666; --white:#fff;
+  --bg:#ffe4e9; --beige:#f5deb3; --brand:#ff69b4;
+  --radius:12px; --shadow:0 6px 22px rgba(0,0,0,.06);
+  --container:1200px;
+}
+
+.container{ max-width:var(--container); margin:0 auto; padding:0 16px; }
+
+/* Header */
+.site-header{ position:sticky; top:0; z-index:1000; background:var(--bg); box-shadow:0 2px 5px rgba(0,0,0,.05); }
+.header__inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; }
+.logo img{ height:48px; width:auto; }
+
+/* Nav */
+.main-nav{ display:block; }
+.main-nav ul{ list-style:none; display:flex; gap:24px; }
+.main-nav a{ text-decoration:none; color:var(--ink); font-weight:600; transition:opacity .2s; }
+.main-nav a:hover{ opacity:.7; }
+
+/* Hamburger for mobile */
+.nav-toggle{ display:none; }
+@media (max-width:768px){
+  .header__inner{ flex-direction:column; gap:10px; }
+  .nav-toggle{
+    display:inline-flex; margin-left:auto;
+    width:44px; height:44px; border:0; background:transparent;
+    align-items:center; justify-content:center; position:relative; z-index:3000;
+    cursor:pointer;
+  }
+  .nav-toggle::before,
+  .nav-toggle::after,
+  .nav-toggle span{
+    content:""; position:absolute; width:28px; height:3px; background:#222; border-radius:2px; transition:transform .3s ease, opacity .3s ease;
+  }
+  .nav-toggle span{ top:50%; transform:translateY(-50%); }
+  .nav-toggle::before{ top:12px; }
+  .nav-toggle::after{ bottom:12px; }
+  .nav-toggle[aria-expanded="true"]::before{ transform:translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"]::after { transform:translateY(-6px) rotate(-45deg); }
+  .nav-toggle[aria-expanded="true"] span { opacity:0; }
+  .main-nav{ display:none; }
+  .main-nav.is-open{ display:block; position:fixed; inset:0; background:#fff; z-index:2000; padding:88px 24px 24px; }
+  .main-nav ul{ display:grid; gap:16px; list-style:none; margin:0; padding:0; }
+  .main-nav a{ display:block; padding:14px 12px; border-radius:8px; font-size:18px; font-weight:700; color:#333; text-decoration:none; background:#f7f7f7; }
+  body.no-scroll{ overflow:hidden; }
+}
+
+/* Hero */
+.hero{ padding:40px 0; }
+.hero__media{ position:relative; width:min(100%,1200px); aspect-ratio:1440/861; margin:0 auto; border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+.hero__media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero__title{ position:absolute; top:20%; left:50%; transform:translate(-50%,-50%); text-align:center; font-size:clamp(22px,4vw,36px); color:#333; text-shadow:0 2px 4px rgba(255,255,255,.85); line-height:1.6; }
+
+/* Phone Card */
+.contact-phone{ background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); text-align:center; padding:24px; margin:24px auto; max-width:600px; }
+.contact-phone p{ color:var(--brand); font-size:14px; margin-bottom:8px; }
+.phone-number{ font-size:22px; color:var(--brand); font-weight:700; }
+
+/* Sections / Cards */
+.section{ padding:40px 0; }
+.section--beige{ background:var(--beige); }
+h2{ text-align:center; font-size:24px; margin-bottom:24px; }
+.card{ background:var(--white); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); margin-bottom:24px; }
+.card p + p{ margin-top:10px; }
+
+/* Menu */
+.menu-intro{ text-align:center; color:var(--ink-muted); margin-bottom:16px; font-size:14px; }
+.menu-item{ display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; }
+.menu-item:last-child{ border-bottom:none; }
+.menu-name{ font-size:14px; }
+.menu-price{ font-weight:700; }
+
+/* Gallery */
+.gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.gallery img{ aspect-ratio:385/268; object-fit:cover; border-radius:10px; box-shadow:var(--shadow); }
+
+/* Trimmer */
+.trimmer-images{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-bottom:18px; }
+.trimmer-images img{ aspect-ratio:665/526; object-fit:cover; border-radius:10px; box-shadow:var(--shadow); }
+
+/* Footer */
+.site-footer{ text-align:center; color:var(--ink-muted); padding:24px 0; }
+
+/* ================= Access セクション ================= */
+#access { text-align: center; padding: 40px 16px; }
+#access h2 { margin-bottom: 24px; }
+#access .map-container { max-width:800px; margin:0 auto 24px; border-radius:12px; overflow:hidden; }
+#access .map-container iframe { width:100%; height:400px; border:0; border-radius:12px; }
+#access .card { display:flex; flex-direction:column; align-items:center; text-align:center; max-width:800px; margin:0 auto; padding:24px; border-radius:12px; background:#fff; box-shadow:0 6px 22px rgba(0,0,0,0.06); }
+#access .card p { margin-bottom:1em; line-height:1.8; }
+
+/* スマホ対応 */
+@media (max-width:768px){
+  #access .map-container iframe { height:300px; }
+  #access h2 { font-size:20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header__inner">
+    <a href="#" class="logo"><img src="assets/images/logo.png" alt="りぼん ロゴ"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開閉"><span></span></button>
+    <nav id="site-nav" class="main-nav" aria-label="サイト内メニュー">
+      <ul>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#about">料金</a></li>
+        <li><a href="#gallery">ギャラリー</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero__media">
+      <img src="assets/images/mainvisual.png" alt="犬の写真">
+      <h1 class="hero__title">「ずっと」通える、いつもの場所</h1>
+    </div>
+  </div>
+</section>
+
+<aside class="contact-phone" aria-label="予約電話番号">
+  <p>📞 予約はこちら</p>
+  <div class="phone-number">045-824-1139</div>
+</aside>
+
+<section id="about" class="section">
+  <div class="container">
+  <h2>ごあいさつ</h2>
+    <div class="card">
+      <p>パピーの時からシニアになってもペットとご家族の生活を末永くサポートします。</p>
+      <p>りぼんでは、トリミングサロンとペットホテルのサービスを通して、ペットとご家族のサポートをしています。動物たちにとって、知らない人に囲まれたり、水をかけられることは怖いもの。トリミングやホテルステイが「楽しいもの」だと感じてもらえるよう、スタッフは動物たちの個性を知る事から始めます。</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="section section--beige">
+  <div class="container">
+    <h2>Menu</h2>
+    <div class="card">
+      <p class="menu-intro">当店はプロ用ケアブランド「ラファンシーズ」を使用。被毛と皮膚へのやさしさに配慮した、上質な洗い上がりをお届けします。</p>
+      <h2>シャンプーコース</h2>
+      <div class="menu-item"><span class="menu-name">チワワ</span><span class="menu-price">3500円～</span></div>
+      <div class="menu-item"><span class="menu-name">トイプードル</span><span class="menu-price">4000円～</span></div>
+      <div class="menu-item"><span class="menu-name">柴犬</span><span class="menu-price">3000円～</span></div>
+      <h3>カットコース</h3>
+      <div class="menu-item"><span class="menu-name">チワワ</span><span class="menu-price">5500円～</span></div>
+      <div class="menu-item"><span class="menu-name">トイプードル</span><span class="menu-price">8000円～</span></div>
+      <h3>ホテル料金</h3>
+      <div class="menu-item"><span class="menu-name">小型犬のみ</span><span class="menu-price">3000円～3500円</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="section section--beige">
+  <div class="container">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="assets/images/coco.jpg" alt="ビションフリーゼトリミング例1">
+      <img src="assets/images/kuroe.jpg" alt="トイプードル例1">
+      <img src="assets/images/coco3.jpg" alt="ビションフリーゼトリミング例2">
+      <img src="assets/images/kuroe2.jpg" alt="トイプードル例2">
+      <img src="assets/images/coco2.jpg" alt="ビションフリーゼトリミング例3">
+      <img src="assets/images/kuroe3.jpg" alt="トイプードル例例3">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Trimmer</h2>
+    <div class="trimmer-images">
+      <img src="assets/images/trimmer1.jpg" alt="トリマー作業風景1">
+      <img src="assets/images/trimmer2.jpg" alt="トリマー作業風景2">
+    </div>
+    <div class="card">
+      <p>国家資格を持つトリマーとして<strong>30年以上</strong>のキャリアを持ち、ペット美容から健康管理まで幅広く対応。</p>
+      <p>「<strong>第一種動物取扱業登録</strong>」を取得し、法令遵守と安全管理を徹底しています。</p>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="container">
+    <h2>Access</h2>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.5234635445934!2d139.5474934762532!3d35.42438937266428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601852b3a6c5d9db%3A0x63943bfc35e1ffb4!2z44CSMjQ0LTA4MDMg56We5aWI5bed55yM5qiq5rWc5biC5paH5rKz5Yy65bmz5Zyw77yR5LiB55uu77yR77yU4oiS77yV!5e0!3m2!1sja!2sjp!4v1734030000000!5m2!1sja!2sjp"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <address class="card">
+      <p>〒244-0803 神奈川県横浜市戸塚区平戸町４５２</p>
+      <p>東戸塚駅より車で約10分</p>
+      <p>予約はこちら　045-824-1139</p>
+      <p>定休日 月曜日、木曜日、第4日曜日</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><small>&copy; 2025 Libon</small></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const btn = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  if(!btn || !nav) return;
+
+  function openMenu(open){
+    nav.classList.toggle('is-open', open);
+    document.body.classList.toggle('no-scroll', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  btn.addEventListener('click', () => openMenu(!nav.classList.contains('is-open')));
+
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => openMenu(false)));
+  document.addEventListener('keydown', e => { if(e.key==='Escape') openMenu(false); });
+})();
+</script>
+
+</body>
+</html>
